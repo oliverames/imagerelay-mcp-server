@@ -18,8 +18,27 @@ import { registerCustomAttributeTools } from "./tools/custom-attributes.js";
 
 const server = new McpServer({
   name: "imagerelay-mcp-server",
-  version: "1.0.0",
+  version: "2.0.4",
 });
+
+server.registerTool(
+  "ir_auth_status",
+  {
+    description:
+      "Check whether the Image Relay MCP server has an API key configured.",
+    inputSchema: {},
+  },
+  async () => ({
+    content: [
+      {
+        type: "text" as const,
+        text: process.env.IMAGERELAY_API_KEY
+          ? "Image Relay MCP server has an API key configured."
+          : "Image Relay MCP server is running in discovery-only mode. Set IMAGERELAY_API_KEY, then restart the MCP server before calling API tools.",
+      },
+    ],
+  })
+);
 
 // Register all tool domains
 registerUserTools(server);
@@ -42,10 +61,9 @@ async function main(): Promise<void> {
   );
   if (!process.env.IMAGERELAY_API_KEY) {
     console.error(
-      "ERROR: IMAGERELAY_API_KEY environment variable is required.\n" +
-        "Generate one in Image Relay: My Account > API Keys."
+      "WARNING: IMAGERELAY_API_KEY environment variable is required for API calls.\n" +
+        "Starting in discovery-only mode. Generate a key in Image Relay: My Account > API Keys."
     );
-    process.exit(1);
   }
 
   const transport = new StdioServerTransport();
