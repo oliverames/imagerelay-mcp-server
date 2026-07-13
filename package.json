@@ -1,7 +1,7 @@
 {
   "name": "imagerelay-mcp-server",
   "version": "2.0.4",
-  "description": "MCP server for Image Relay API integration — complete API coverage with 90+ tools",
+  "description": "MCP server for Image Relay API integration with 102 tools for DAM and PIM workflows",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
@@ -26,9 +26,9 @@
   "scripts": {
     "start": "node dist/index.js",
     "dev": "tsx watch src/index.ts",
-    "build": "tsc",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
     "clean": "rm -rf dist",
-    "prepublishOnly": "npm run clean && npm run build",
+    "prepublishOnly": "npm test && npm run build",
     "test": "vitest run",
     "test:watch": "vitest"
   },

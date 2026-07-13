@@ -6,18 +6,18 @@
 
 <p align="center">
   <strong>The complete Model Context Protocol server for Image Relay's digital asset management platform.</strong><br/>
-  101 tools spanning files, folders, collections, products, users, permissions, and more.
+  102 tools spanning files, folders, collections, products, users, permissions, and more.
 </p>
 
 <p align="center">
-  <code>101 tools</code> &bull;
+  <code>102 tools</code> &bull;
   <code>full API v2 coverage</code> &bull;
   <code>DAM + PIM</code>
 </p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/imagerelay-mcp-server"><img src="https://img.shields.io/npm/v/imagerelay-mcp-server?style=flat-square&color=f5a542" alt="npm"></a>
-  <a href="https://github.com/oliverames/imagerelay-mcp-server/releases/tag/v2.0.2"><img src="https://img.shields.io/github/v/release/oliverames/imagerelay-mcp-server?style=flat-square&color=f5a542&label=MCPB" alt="MCPB release"></a>
+  <a href="https://github.com/oliverames/imagerelay-mcp-server/releases/latest"><img src="https://img.shields.io/github/v/release/oliverames/imagerelay-mcp-server?style=flat-square&color=f5a542&label=release" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f5a542?style=flat-square" alt="License"></a>
   <a href="https://www.buymeacoffee.com/oliverames"><img src="https://img.shields.io/badge/Buy_Me_a_Coffee-support-f5a542?style=flat-square&logo=buy-me-a-coffee&logoColor=white" alt="Buy Me a Coffee"></a>
 </p>
@@ -25,7 +25,7 @@
 <p align="center">
   <a href="#quick-start">Quick Start</a> &bull;
   <a href="#install-with-mcpb">MCPB Download</a> &bull;
-  <a href="#complete-tool-reference">All 101 Tools</a> &bull;
+  <a href="#complete-tool-reference">All 102 Tools</a> &bull;
   <a href="#environment-variables">Configuration</a> &bull;
   <a href="#api-coverage">API Coverage</a>
 </p>
@@ -42,9 +42,9 @@ This server gives your AI assistant full access to your Image Relay DAM through 
 
 ### Install with MCPB
 
-For Claude Desktop and other MCPB-compatible clients, download the local bundle from the [v2.0.2 release](https://github.com/oliverames/imagerelay-mcp-server/releases/tag/v2.0.2):
+For Claude Desktop and other MCPB-compatible clients, download the local bundle from a release that includes an `.mcpb` asset. Version 2.0.4 is also available through npm:
 
-[Download `imagerelay-mcp-server-2.0.2.mcpb`](https://github.com/oliverames/imagerelay-mcp-server/releases/download/v2.0.2/imagerelay-mcp-server-2.0.2.mcpb)
+[Download the latest release](https://github.com/oliverames/imagerelay-mcp-server/releases/latest)
 
 The bundle includes the Image Relay favicon, production runtime dependencies, and setup prompts for your API key and optional subdomain.
 
@@ -102,18 +102,25 @@ In Image Relay, go to **My Account > API Keys** and generate a new key.
 |----------|----------|-------------|
 | `IMAGERELAY_API_KEY` | Yes | Your Image Relay API key (Bearer token) |
 | `IMAGERELAY_SUBDOMAIN` | No | Custom subdomain if not using `api.imagerelay.com` |
+| `IMAGERELAY_API_KEY_OP_REF` | No | A 1Password secret reference to resolve when `IMAGERELAY_API_KEY` is unset |
 
 ### 1Password Integration
 
-If `IMAGERELAY_API_KEY` is not set in the environment, the server automatically attempts to resolve it from [1Password CLI](https://developer.1password.com/docs/cli/):
+To resolve the API key with [1Password CLI](https://developer.1password.com/docs/cli/), set a secret reference alongside the server configuration:
 
 ```
-op://Development/Image Relay API Key/credential
+IMAGERELAY_API_KEY_OP_REF=op://YourVault/YourItem/credential
 ```
 
-This means you can skip setting the env var entirely if you have `op` installed and a service account or session active. The fallback adds ~1-2s to startup and is silently skipped if 1Password is unavailable.
+When `IMAGERELAY_API_KEY` is unset and this reference is present, the server asks `op` for the value in memory. Resolution is silently skipped if 1Password CLI is unavailable.
 
 ## Complete Tool Reference
+
+### Server status
+
+| Tool | Description |
+|------|-------------|
+| `ir_auth_status` | Report whether the server is configured for API calls or running in discovery-only mode |
 
 ### Library Management
 
@@ -354,7 +361,7 @@ This means you can skip setting the env var entirely if you have `op` installed 
 
 ## Features
 
-- **Complete API coverage** — 101 tools covering every JSON endpoint in Image Relay's v2 API
+- **Complete API coverage** — 102 tools, including server status and every supported JSON endpoint in Image Relay's v2 API
 - **Smart pagination** — Handles both response-body and Link-header pagination automatically
 - **Retry with backoff** — Automatic retry on 429/502/503 with exponential backoff and Retry-After support
 - **Dual output formats** — Every tool supports `markdown` (human-friendly) and `json` (machine-friendly) output
@@ -393,7 +400,7 @@ src/
 
 ### Design Decisions
 
-- **Single API client** keeps authentication, retry behavior, and pagination consistent across all 101 tools.
+- **Single API client** keeps authentication, retry behavior, and pagination consistent across all API tools.
 - **Tool modules mirror Image Relay domains** so DAM, sharing, PIM, administration, and webhook behavior stay easy to audit.
 - **Markdown and JSON response modes** make the same tools useful for human review and downstream automation.
 - **1Password fallback is optional** so public installs work with plain environment variables, while private setups can stay credential-free.
@@ -416,6 +423,8 @@ IMAGERELAY_API_KEY=your-key npm run dev
 npm run build
 ```
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development and pull-request guidance and [SECURITY.md](SECURITY.md) for private vulnerability reporting.
+
 ## API Coverage
 
 This server implements the full [Image Relay API v2](https://image-relay-api.readme.io/reference) with two intentional exceptions:
@@ -434,7 +443,7 @@ This server implements the full [Image Relay API v2](https://image-relay-api.rea
 
 ## License
 
-MIT
+The code is available under the [MIT License](LICENSE). Image Relay and its logos are trademarks of Canto, Inc. Those names and marks are not included in the MIT license.
 
 <p align="center">
   <sub>Not affiliated with or endorsed by Image Relay.</sub>

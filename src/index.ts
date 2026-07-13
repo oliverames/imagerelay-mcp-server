@@ -55,10 +55,10 @@ registerPermissionTools(server);
 registerCustomAttributeTools(server);
 
 async function main(): Promise<void> {
-  resolveApiKey(
-    "IMAGERELAY_API_KEY",
-    "op://Development/Image Relay API Key/credential"
-  );
+  const onePasswordReference = process.env.IMAGERELAY_API_KEY_OP_REF;
+  if (onePasswordReference) {
+    resolveApiKey("IMAGERELAY_API_KEY", onePasswordReference);
+  }
   if (!process.env.IMAGERELAY_API_KEY) {
     console.error(
       "WARNING: IMAGERELAY_API_KEY environment variable is required for API calls.\n" +
