@@ -42,9 +42,9 @@ This server gives your AI assistant full access to your Image Relay DAM through 
 
 ### Install with MCPB
 
-For Claude Desktop and other MCPB-compatible clients, download the local bundle from a release that includes an `.mcpb` asset. Version 2.0.4 is also available through npm:
+For Claude Desktop and other MCPB-compatible clients, download the local bundle from the [v2.0.2 release](https://github.com/oliverames/imagerelay-mcp-server/releases/tag/v2.0.2). The current 2.0.4 server is also available through npm:
 
-[Download the latest release](https://github.com/oliverames/imagerelay-mcp-server/releases/latest)
+[Download `imagerelay-mcp-server-2.0.2.mcpb`](https://github.com/oliverames/imagerelay-mcp-server/releases/download/v2.0.2/imagerelay-mcp-server-2.0.2.mcpb)
 
 The bundle includes the Image Relay favicon, production runtime dependencies, and setup prompts for your API key and optional subdomain.
 
