@@ -4,8 +4,6 @@
 
 <h1 align="center">Image Relay MCP Server</h1>
 
-> **Archived.** The server is complete at version 2.0.4, and I stopped working on it in July 2026.
-
 <p align="center">
   <strong>Let an AI assistant work with your Image Relay asset library</strong>
 </p>
