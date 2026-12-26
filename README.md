@@ -4,9 +4,10 @@
 
 <h1 align="center">Image Relay MCP Server</h1>
 
+> **Archived.** I'm not working on this project anymore.
+
 <p align="center">
-  <strong>The complete Model Context Protocol server for Image Relay's digital asset management platform.</strong><br/>
-  102 tools spanning files, folders, collections, products, users, permissions, and more.
+  <strong>Let an AI assistant work with your Image Relay asset library</strong>
 </p>
 
 <p align="center">
@@ -32,11 +33,11 @@
 
 ---
 
-## Why This Exists
+This is a Model Context Protocol (MCP) server for [Image Relay](https://www.imagerelay.com), a digital asset management (DAM) platform. It has 102 tools covering files, folders, collections, products, users, permissions and webhooks, and it works with Claude Desktop, Claude Code and other MCP clients.
 
-Digital asset management is the backbone of brand operations — but DAM platforms like Image Relay are designed for human workflows, not programmatic access. Finding the right asset means navigating folder trees, applying filters, and manually downloading files. Uploading a batch of assets means repetitive form-filling.
+## Why this exists
 
-This server gives your AI assistant full access to your Image Relay DAM through natural language. Browse folders, search files, upload assets, manage metadata, organize collections, administer users, and configure webhooks — all through conversation. Built on the [Model Context Protocol](https://modelcontextprotocol.io), it works with Claude Desktop, Claude Code, and any MCP-compatible client.
+Image Relay is designed for people clicking through it, so finding an asset means walking folder trees and applying filters, and uploading a batch means filling in the same form over and over. This server lets an AI assistant do that work when you ask in plain language.
 
 ## Quick Start
 
@@ -54,7 +55,7 @@ In Image Relay, go to **My Account > API Keys** and generate a new key.
 
 ### 2. Install
 
-**Claude Desktop** — add to your `claude_desktop_config.json`:
+**Claude Desktop:** add to your `claude_desktop_config.json`:
 
 ```json
 {
@@ -70,7 +71,7 @@ In Image Relay, go to **My Account > API Keys** and generate a new key.
 }
 ```
 
-**Claude Code** — add to your `~/.claude.json` or project settings:
+**Claude Code:** add to your `~/.claude.json` or project settings:
 
 ```json
 {
@@ -125,7 +126,7 @@ When `IMAGERELAY_API_KEY` is unset and this reference is present, the server ask
 ### Library Management
 
 <details>
-<summary><strong>Files</strong> — 15 tools</summary>
+<summary><strong>Files</strong>: 15 tools</summary>
 
 | Tool | Description |
 |------|-------------|
@@ -148,7 +149,7 @@ When `IMAGERELAY_API_KEY` is unset and this reference is present, the server ask
 </details>
 
 <details>
-<summary><strong>Folders</strong> — 7 tools</summary>
+<summary><strong>Folders</strong>: 7 tools</summary>
 
 | Tool | Description |
 |------|-------------|
@@ -163,7 +164,7 @@ When `IMAGERELAY_API_KEY` is unset and this reference is present, the server ask
 </details>
 
 <details>
-<summary><strong>Collections</strong> — 6 tools</summary>
+<summary><strong>Collections</strong>: 6 tools</summary>
 
 | Tool | Description |
 |------|-------------|
@@ -177,7 +178,7 @@ When `IMAGERELAY_API_KEY` is unset and this reference is present, the server ask
 </details>
 
 <details>
-<summary><strong>Keywords & Tagging</strong> — 9 tools</summary>
+<summary><strong>Keywords & Tagging</strong>: 9 tools</summary>
 
 | Tool | Description |
 |------|-------------|
@@ -196,7 +197,7 @@ When `IMAGERELAY_API_KEY` is unset and this reference is present, the server ask
 ### Sharing & Distribution
 
 <details>
-<summary><strong>Quick Links</strong> — 5 tools</summary>
+<summary><strong>Quick Links</strong>: 5 tools</summary>
 
 | Tool | Description |
 |------|-------------|
@@ -209,7 +210,7 @@ When `IMAGERELAY_API_KEY` is unset and this reference is present, the server ask
 </details>
 
 <details>
-<summary><strong>Folder Links</strong> — 4 tools</summary>
+<summary><strong>Folder Links</strong>: 4 tools</summary>
 
 | Tool | Description |
 |------|-------------|
@@ -221,7 +222,7 @@ When `IMAGERELAY_API_KEY` is unset and this reference is present, the server ask
 </details>
 
 <details>
-<summary><strong>Upload Links</strong> — 4 tools</summary>
+<summary><strong>Upload Links</strong>: 4 tools</summary>
 
 | Tool | Description |
 |------|-------------|
@@ -235,7 +236,7 @@ When `IMAGERELAY_API_KEY` is unset and this reference is present, the server ask
 ### Product Information Management (PIM)
 
 <details>
-<summary><strong>Products</strong> — 8 tools</summary>
+<summary><strong>Products</strong>: 8 tools</summary>
 
 | Tool | Description |
 |------|-------------|
@@ -251,7 +252,7 @@ When `IMAGERELAY_API_KEY` is unset and this reference is present, the server ask
 </details>
 
 <details>
-<summary><strong>Variants</strong> — 3 tools</summary>
+<summary><strong>Variants</strong>: 3 tools</summary>
 
 | Tool | Description |
 |------|-------------|
@@ -262,7 +263,7 @@ When `IMAGERELAY_API_KEY` is unset and this reference is present, the server ask
 </details>
 
 <details>
-<summary><strong>Catalogs</strong> — 6 tools</summary>
+<summary><strong>Catalogs</strong>: 6 tools</summary>
 
 | Tool | Description |
 |------|-------------|
@@ -276,7 +277,7 @@ When `IMAGERELAY_API_KEY` is unset and this reference is present, the server ask
 </details>
 
 <details>
-<summary><strong>Categories, Templates & Dimensions</strong> — 12 tools</summary>
+<summary><strong>Categories, Templates & Dimensions</strong>: 12 tools</summary>
 
 | Tool | Description |
 |------|-------------|
@@ -296,7 +297,7 @@ When `IMAGERELAY_API_KEY` is unset and this reference is present, the server ask
 </details>
 
 <details>
-<summary><strong>Custom Attributes</strong> — 4 tools</summary>
+<summary><strong>Custom Attributes</strong>: 4 tools</summary>
 
 | Tool | Description |
 |------|-------------|
@@ -310,7 +311,7 @@ When `IMAGERELAY_API_KEY` is unset and this reference is present, the server ask
 ### Administration
 
 <details>
-<summary><strong>Users</strong> — 4 tools</summary>
+<summary><strong>Users</strong>: 4 tools</summary>
 
 | Tool | Description |
 |------|-------------|
@@ -322,7 +323,7 @@ When `IMAGERELAY_API_KEY` is unset and this reference is present, the server ask
 </details>
 
 <details>
-<summary><strong>Invited Users</strong> — 5 tools</summary>
+<summary><strong>Invited Users</strong>: 5 tools</summary>
 
 | Tool | Description |
 |------|-------------|
@@ -335,7 +336,7 @@ When `IMAGERELAY_API_KEY` is unset and this reference is present, the server ask
 </details>
 
 <details>
-<summary><strong>Permissions</strong> — 3 tools</summary>
+<summary><strong>Permissions</strong>: 3 tools</summary>
 
 | Tool | Description |
 |------|-------------|
@@ -346,7 +347,7 @@ When `IMAGERELAY_API_KEY` is unset and this reference is present, the server ask
 </details>
 
 <details>
-<summary><strong>Webhooks</strong> — 6 tools</summary>
+<summary><strong>Webhooks</strong>: 6 tools</summary>
 
 | Tool | Description |
 |------|-------------|
@@ -361,12 +362,12 @@ When `IMAGERELAY_API_KEY` is unset and this reference is present, the server ask
 
 ## Features
 
-- **Complete API coverage** — 102 tools, including server status and every supported JSON endpoint in Image Relay's v2 API
-- **Smart pagination** — Handles both response-body and Link-header pagination automatically
-- **Retry with backoff** — Automatic retry on 429/502/503 with exponential backoff and Retry-After support
-- **Dual output formats** — Every tool supports `markdown` (human-friendly) and `json` (machine-friendly) output
-- **Detailed error messages** — Clear, actionable error descriptions for auth failures, rate limits, and more
-- **MCP annotations** — Read-only, destructive, and idempotent hints for safe AI tool use
+- **API coverage:** 102 tools, including server status and every supported JSON endpoint in Image Relay's v2 API
+- **Pagination:** Handles both response-body and Link-header pagination automatically
+- **Retry with backoff:** Automatic retry on 429/502/503 with exponential backoff and Retry-After support
+- **Two output formats:** Every tool supports `markdown` (human-friendly) and `json` (machine-friendly) output
+- **Error messages:** Clear descriptions for auth failures, rate limits, and more
+- **MCP annotations:** Read-only, destructive, and idempotent hints for safe AI tool use
 
 ## Rate Limits
 
