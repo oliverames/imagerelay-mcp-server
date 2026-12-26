@@ -41,7 +41,7 @@ Image Relay is designed for people clicking through it, so finding an asset mean
 
 ### Install with MCPB
 
-For Claude Desktop and other MCPB-compatible clients, download the local bundle from the [v2.0.2 release](https://github.com/oliverames/imagerelay-mcp-server/releases/tag/v2.0.2). The current 2.0.4 server is also available through npm:
+For Claude Desktop and other MCPB-compatible clients, download the local bundle from the [v2.0.2 release](https://github.com/oliverames/imagerelay-mcp-server/releases/tag/v2.0.2). The current 2.0.5 server is also available through npm:
 
 [Download `imagerelay-mcp-server-2.0.2.mcpb`](https://github.com/oliverames/imagerelay-mcp-server/releases/download/v2.0.2/imagerelay-mcp-server-2.0.2.mcpb)
 

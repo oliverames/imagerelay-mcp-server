@@ -1,6 +1,6 @@
 {
   "name": "imagerelay-mcp-server",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "description": "MCP server for Image Relay API integration with 102 tools for DAM and PIM workflows",
   "type": "module",
   "main": "dist/index.js",

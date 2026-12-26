@@ -18,7 +18,7 @@ import { registerCustomAttributeTools } from "./tools/custom-attributes.js";
 
 const server = new McpServer({
   name: "imagerelay-mcp-server",
-  version: "2.0.4",
+  version: "2.0.5",
 });
 
 server.registerTool(
